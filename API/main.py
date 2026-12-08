@@ -1,0 +1,1 @@
+model = SentenceTransformer("intfloat/multilingual-e5-small")
