@@ -1,0 +1,56 @@
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Code quality and tests
+    runs-on: ubuntu-latest
+
+    env:
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+
+    steps:
+      # Получение исходного кода
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Установка Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Кеширование модели
+      - name: Cache Hugging Face models
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface
+          key: ${{ runner.os }}-hf-multilingual-e5-small-v1
+
+      # Установка зависимостей
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Проверка линтером
+      - name: Lint with Ruff
+        run: ruff check .
+
+      # Проверка форматирования
+      - name: Check formatting
+        run: ruff format --check .
+
+      # Запуск тестов и измерение покрытия
+      - name: Run tests
+        run: |
+          python -m pytest -v \
+            --cov=backend_code \
+            --cov-report=term-missing
