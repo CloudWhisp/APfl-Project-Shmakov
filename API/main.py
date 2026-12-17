@@ -30,7 +30,7 @@ async def ping():
 
 @app.post("/upload")
 async def upload_documents(
-    files: list[UploadFile] = File(...)
+    files: list[UploadFile] = File(...)     # noqa: B008
 ):
     uploaded_files = []
 
