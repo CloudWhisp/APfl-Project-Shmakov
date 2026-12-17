@@ -1,5 +1,5 @@
 """
-
+Tests for text processing
 """
 import pytest
 from sentence_transformers import SentenceTransformer
@@ -10,6 +10,7 @@ from backend_code.text_processor import TextProcessor
 
 @pytest.fixture(scope="session")
 def model():
+    """model for embeddings evaluation"""
     return SentenceTransformer("intfloat/multilingual-e5-small")
 
 
@@ -22,6 +23,7 @@ def text_processor(model):
 
 
 def test_split_sentences():
+    """Testing the correct work of text splitting"""
     text = "Что. Где? Когда!"
 
     result = TextProcessor.split_sentences(text)
@@ -34,12 +36,14 @@ def test_split_sentences():
 
 
 def test_split_sentences_empty_text():
+    """Empty text split test"""
     result = TextProcessor.split_sentences("")
 
     assert result == []
 
 
 def test_get_chunks(text_processor):
+    """Chunk getter test"""
     chunks = text_processor.get_chunks()
 
     assert isinstance(chunks, list)
@@ -47,6 +51,7 @@ def test_get_chunks(text_processor):
 
 
 def test_count_tokens(text_processor):
+    """Testing the correctness of counting token length"""
     text = "Разбежавшись, прыгну со скалы"
 
     result = text_processor.count_tokens(text)
@@ -62,6 +67,7 @@ def test_count_tokens(text_processor):
 
 
 def test_split_text_into_chunks(text_processor):
+    """Chunk splitting test"""
     text_processor.chunk_size = 10
 
     text = (
@@ -81,6 +87,7 @@ def test_split_text_into_chunks(text_processor):
 
 
 def test_encode_chunks(text_processor):
+    """Embedding tests"""
     text_processor.split_texts_into_chunks([
         ("document", "Это пройдёт. И это тоже.")
     ])

@@ -6,7 +6,7 @@ from backend_code.chunk import Chunk
 
 
 class TextProcessor:
-
+    """Class for processing given texts"""
     def __init__(
         self,
         model: SentenceTransformer,
@@ -20,9 +20,10 @@ class TextProcessor:
     @staticmethod
     def split_sentences(text: str) -> list[str]:
         """
-
-        :param text:
+        Basic sentence split
+        :param text: text to split
         :return:
+        Sentence split text
         """
         return [
             sentence.strip()
@@ -32,9 +33,10 @@ class TextProcessor:
 
     def count_tokens(self, text: str) -> int:
         """
-
-        :param text:
+        Counts token length of the input sentence
+        :param text: text
         :return:
+        Length of the text
         """
         return len(
             self.__tokenizer.encode(
@@ -45,10 +47,11 @@ class TextProcessor:
 
     def _split_text_into_chunks(self, text: str, text_name: str) -> list[Chunk]:
         """
-
-        :param text:
-        :param text_name:
+        Splits given text into chunks based on set chunk length
+        :param text: text
+        :param text_name: name of the document
         :return:
+        List of Chunks
         """
         chunks = []
         chunk_id = len(self._chunks)
@@ -88,8 +91,8 @@ class TextProcessor:
 
     def split_texts_into_chunks(self, texts: list[tuple[str, str]]) -> None:
         """
-
-        :param texts:
+        Splits a list of texts into chunks and saves them
+        :param texts: list of texts
         :return:
         """
         for text_name, text in texts:
@@ -98,14 +101,14 @@ class TextProcessor:
 
     def get_chunks(self) -> list[Chunk]:
         """
-
+        Chunk getter
         :return:
         """
         return self._chunks
 
     def encode_chunks(self) -> None:
         """
-
+        Encodes chunks using model embeddings and saves the embeddings
         :return:
         """
         if not self._chunks:

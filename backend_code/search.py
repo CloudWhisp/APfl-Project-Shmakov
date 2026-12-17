@@ -8,7 +8,7 @@ from backend_code.chunk import Chunk
 
 class SearchEngine:
     """
-
+    Class for obtaining the most relevant chunks of information
     """
 
     def __init__(self,
@@ -20,6 +20,11 @@ class SearchEngine:
         self._chunk_ids = None
 
     def build_matrix(self) -> None:
+        """
+        Building and saving matrix of chunk encodings for a
+        cosine similarity search
+        :return:
+        """
         self.embeddings_matrix = np.stack([
             chunk.embedding for chunk in self.__chunks
         ])
@@ -30,10 +35,11 @@ class SearchEngine:
 
     def search(self, query: str, top_k=2) -> list[tuple[str, float]]:
         """
-
-        :param query:
-        :param top_k:
+        Function for cosine similarity search
+        :param query: query for search
+        :param top_k: number of top relevant chunks
         :return:
+        list of top_k most relevant chunks and their cosine similarity distance
         """
         if top_k <= 0:
             raise ValueError("Top-k must have a positive value!")

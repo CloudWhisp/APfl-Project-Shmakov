@@ -3,10 +3,11 @@ from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from sentence_transformers import SentenceTransformer
-from constants.constants import USER_TEXTS_PATH
+
 from backend_code.search import SearchEngine
 from backend_code.text_loader import TextLoader
 from backend_code.text_processor import TextProcessor
+from constants.constants import USER_TEXTS_PATH
 
 app = FastAPI()
 

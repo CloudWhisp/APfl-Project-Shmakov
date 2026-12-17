@@ -1,3 +1,4 @@
+"""Tests for correctness of the API work"""
 import importlib
 import sys
 from unittest.mock import patch
@@ -7,14 +8,13 @@ from fastapi.testclient import TestClient
 
 
 class FakeModel:
-    """A lightweight replacement for SentenceTransformer."""
+    """A lightweight replacement for SentenceTransformer"""
 
-    pass
 
 
 @pytest.fixture
 def api_module():
-    """Import the API module without loading a real ML model."""
+    """Import the API module without loading a real ML model"""
     with patch(
         "sentence_transformers.SentenceTransformer",
         return_value=FakeModel()
@@ -27,7 +27,7 @@ def api_module():
 
 @pytest.fixture
 def client(api_module, tmp_path, monkeypatch):
-    """Create a test client with an isolated documents directory."""
+    """Create a test client with an isolated documents directory"""
     monkeypatch.setattr(api_module, "USER_TEXTS_PATH", tmp_path)
 
     return TestClient(api_module.app)
@@ -130,7 +130,7 @@ def test_get_documents(client):
 
 
 def test_search_success(client, api_module, monkeypatch):
-    """Check that the search endpoint returns results."""
+    """Check that the search endpoint returns results"""
 
     (api_module.USER_TEXTS_PATH / "document.txt").write_text(
         "Some document text.",

@@ -6,13 +6,15 @@ from constants.constants import USER_TEXTS_PATH
 
 
 class TextLoader:
+    """Class for retrieving texts that were loaded by the user"""
     def __init__(self, path_to_docs: Path = USER_TEXTS_PATH):
         self.__user_data = path_to_docs
 
     def load(self) -> list[tuple[str, str]]:
         """
-
+        Retrieving the texts from the path where they were previously saved via API
         :return:
+        List consisting of (document name, document text)
         """
         texts = []
 
