@@ -22,14 +22,14 @@ def text_processor(model):
 
 
 def test_split_sentences():
-    text = "Первое предложение. Второе предложение! Третье предложение?"
+    text = "Что. Где? Когда!"
 
     result = TextProcessor.split_sentences(text)
 
     assert result == [
-        "Первое предложение.",
-        "Второе предложение!",
-        "Третье предложение?"
+        "Что.",
+        "Где?",
+        "Когда!"
     ]
 
 
@@ -47,7 +47,7 @@ def test_get_chunks(text_processor):
 
 
 def test_count_tokens(text_processor):
-    text = "Это тестовая строка"
+    text = "Разбежавшись, прыгну со скалы"
 
     result = text_processor.count_tokens(text)
 
@@ -65,9 +65,9 @@ def test_split_text_into_chunks(text_processor):
     text_processor.chunk_size = 10
 
     text = (
-        "Первое предложение. "
-        "Второе предложение. "
-        "Третье предложение."
+        "Мне лень. "
+        "Придумывать. "
+        "Предложения."
     )
 
     chunks = text_processor._split_text_into_chunks(
@@ -82,7 +82,7 @@ def test_split_text_into_chunks(text_processor):
 
 def test_encode_chunks(text_processor):
     text_processor.split_texts_into_chunks([
-        ("document", "Первое предложение. Второе предложение.")
+        ("document", "Это пройдёт. И это тоже.")
     ])
 
     text_processor.encode_chunks()

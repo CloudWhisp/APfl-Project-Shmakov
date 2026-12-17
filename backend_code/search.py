@@ -37,6 +37,8 @@ class SearchEngine:
         """
         if top_k <= 0:
             raise ValueError("Top-k must have a positive value!")
+        if top_k > len(self.__chunks):
+            raise ValueError("The text is too small to have so many chunks")
 
         query_embedding = self.__model.encode(
             query,

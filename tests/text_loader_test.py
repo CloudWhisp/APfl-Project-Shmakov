@@ -51,9 +51,9 @@ def test_load_multipage_pdf(tmp_path, monkeypatch):
 
     result = loader.load()
 
-    assert result == {
-        "sample": "Текст первой страницы.\nТекст второй страницы."
-    }
+    assert result == [(
+        "sample", "Текст первой страницы.\nТекст второй страницы."
+    )]
 
 
 def test_load_empty_pdf(tmp_path, monkeypatch):
@@ -125,7 +125,7 @@ def test_load_txt(tmp_path):
 
     result = loader.load()
 
-    assert result == {"sample": "Тестовый текст"}
+    assert result == [("sample", "Тестовый текст")]
 
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -143,4 +143,4 @@ def test_real_pdf_extraction(tmp_path):
 
     loader = TextLoader(tmp_path)
     result = loader.load()
-    assert isinstance(result['sample'], str) and result['sample'] != ''
+    assert isinstance(result, list) and result[0][1] != ''
