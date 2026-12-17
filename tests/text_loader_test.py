@@ -2,8 +2,10 @@
 
 """
 
-import pytest
 from pathlib import Path
+
+import pytest
+
 from backend_code.text_loader import TextLoader
 
 

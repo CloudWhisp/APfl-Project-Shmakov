@@ -21,8 +21,5 @@ Thumbs.db
 .env
 .env.*
 
-user_data/*
-!user_data/.gitkeep
-
 .coverage
 htmlcov/

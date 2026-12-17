@@ -1,7 +1,8 @@
 import re
-from typing import Dict, List, Tuple
-from backend_code.chunk import Chunk
+
 from sentence_transformers import SentenceTransformer
+
+from backend_code.chunk import Chunk
 
 
 class TextProcessor:
@@ -42,7 +43,7 @@ class TextProcessor:
             )
         )
 
-    def _split_text_into_chunks(self, text: str, text_name: str) -> List[Chunk]:
+    def _split_text_into_chunks(self, text: str, text_name: str) -> list[Chunk]:
         """
 
         :param text:
@@ -85,7 +86,7 @@ class TextProcessor:
 
         return chunks
 
-    def split_texts_into_chunks(self, texts: List[Tuple[str, str]]) -> None:
+    def split_texts_into_chunks(self, texts: list[tuple[str, str]]) -> None:
         """
 
         :param texts:
@@ -95,7 +96,7 @@ class TextProcessor:
             chunks = self._split_text_into_chunks(text=text, text_name=text_name)
             self._chunks.extend(chunks)
 
-    def get_chunks(self) -> List[Dict[str, str]]:
+    def get_chunks(self) -> list[Chunk]:
         """
 
         :return:

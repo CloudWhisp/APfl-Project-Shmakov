@@ -2,9 +2,9 @@
 
 """
 import pytest
-from backend_code.chunk import Chunk
 from sentence_transformers import SentenceTransformer
 
+from backend_code.chunk import Chunk
 from backend_code.text_processor import TextProcessor
 
 

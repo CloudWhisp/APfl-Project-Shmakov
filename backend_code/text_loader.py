@@ -1,19 +1,20 @@
-from typing import Dict
 from pathlib import Path
-from constants.constants import USER_TEXTS_PATH
+
 from pypdf import PdfReader
+
+from constants.constants import USER_TEXTS_PATH
 
 
 class TextLoader:
     def __init__(self, path_to_docs: Path = USER_TEXTS_PATH):
         self.__user_data = path_to_docs
 
-    def load(self) -> Dict[str, str]:
+    def load(self) -> list[tuple[str, str]]:
         """
 
         :return:
         """
-        texts = {}
+        texts = []
 
         docs = sorted(self.__user_data.iterdir())
 
@@ -39,15 +40,15 @@ class TextLoader:
                         "The PDF file is empty or unreadable"
                     )
 
-                texts[doc.stem] = text_parsed
-
             elif doc.suffix.lower() == ".txt":
                 with open(doc, "r", encoding="utf-8") as file:
-                    texts[doc.stem] = file.read()
+                    text_parsed = file.read()
 
             else:
                 raise ValueError(
                     "Documents must be in either PDF or TXT format"
                 )
+
+            texts.append((doc.stem, text_parsed))
 
         return texts
