@@ -79,12 +79,32 @@ async def get_documents():
 
 
 @app.post("/search")
-async def search_documents(query: str, top_k: int):
+async def search_documents(query: str, top_k: int = 3):
+
+    if top_k <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="top_k must be positive"
+        )
+
+    if not top_k:
+        raise HTTPException(
+            status_code=400,
+            detail="top_k must be positive"
+        )
 
     if not query:
         raise HTTPException(
             status_code=400,
             detail="Search query cannot be empty"
+        )
+
+    if not USER_TEXTS_PATH.exists() or not any(
+            file.is_file() for file in USER_TEXTS_PATH.iterdir()
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Documents are not loaded into the system"
         )
 
     text_loader = TextLoader(USER_TEXTS_PATH)
@@ -97,10 +117,13 @@ async def search_documents(query: str, top_k: int):
     search_engine = SearchEngine(model=model,
                                  chunks=text_processor.get_chunks())
     search_engine.build_matrix()
-    results = search_engine.search(query, top_k=int(top_k))
+    results = search_engine.search(query, top_k=top_k)
 
-    if results is None or results == []:
-        raise ValueError("An error occurred retrieving texts")
+    if not results:
+        raise HTTPException(
+            status_code=404,
+            detail="No relevant documents found"
+        )
 
     return {
         "query": query,
