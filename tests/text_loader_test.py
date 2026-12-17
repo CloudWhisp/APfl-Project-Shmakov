@@ -13,6 +13,7 @@ class FakePage:
     """
     Replacement for a real pdf file
     """
+
     def __init__(self, text):
         self.text = text
 
@@ -24,10 +25,11 @@ class FakePdfReader:
     """
     Raplacement for a pypdf PdfReader
     """
+
     def __init__(self, path):
         self.pages = [
             FakePage("Текст первой страницы."),
-            FakePage("Текст второй страницы.")
+            FakePage("Текст второй страницы."),
         ]
         self.__path = path
 
@@ -37,18 +39,13 @@ def test_load_multipage_pdf(tmp_path, monkeypatch):
     pdf_path = tmp_path / "sample.pdf"
     pdf_path.touch()
 
-    monkeypatch.setattr(
-        "backend_code.text_loader.PdfReader",
-        FakePdfReader
-    )
+    monkeypatch.setattr("backend_code.text_loader.PdfReader", FakePdfReader)
 
     loader = TextLoader(tmp_path)
 
     result = loader.load()
 
-    assert result == [(
-        "sample", "Текст первой страницы.\nТекст второй страницы."
-    )]
+    assert result == [("sample", "Текст первой страницы.\nТекст второй страницы.")]
 
 
 def test_load_empty_pdf(tmp_path, monkeypatch):
@@ -61,10 +58,7 @@ def test_load_empty_pdf(tmp_path, monkeypatch):
             self.pages = [FakePage(None)]
             self.__path = path
 
-    monkeypatch.setattr(
-        "backend_code.text_loader.PdfReader",
-        EmptyPdfReader
-    )
+    monkeypatch.setattr("backend_code.text_loader.PdfReader", EmptyPdfReader)
 
     loader = TextLoader(tmp_path)
 
@@ -94,10 +88,7 @@ def test_load_unsupported_format(tmp_path):
 def test_load_txt(tmp_path):
     """TXT extension load test"""
     file_path = tmp_path / "sample.txt"
-    file_path.write_text(
-        "Тестовый текст",
-        encoding="utf-8"
-    )
+    file_path.write_text("Тестовый текст", encoding="utf-8")
 
     loader = TextLoader(tmp_path)
 
@@ -117,4 +108,4 @@ def test_real_pdf_extraction(tmp_path):
 
     loader = TextLoader(tmp_path)
     result = loader.load()
-    assert isinstance(result, list) and result[0][1] != ''
+    assert isinstance(result, list) and result[0][1] != ""

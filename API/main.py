@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -30,31 +29,26 @@ async def ping():
 
 @app.post("/upload")
 async def upload_documents(
-    files: list[UploadFile] = File(...)     # noqa: B008
+    files: list[UploadFile] = File(...),  # noqa: B008
 ):
     uploaded_files = []
 
     for file in files:
         if not file.filename:
-            raise HTTPException(
-                status_code=400,
-                detail="File must have a name"
-            )
+            raise HTTPException(status_code=400, detail="File must have a name")
 
         extension = Path(file.filename).suffix.lower()
 
         if extension not in ALLOWED_EXTENSIONS:
             raise HTTPException(
-                status_code=400,
-                detail=f"Unsupported file format: {extension}"
+                status_code=400, detail=f"Unsupported file format: {extension}"
             )
 
         content = await file.read()
 
         if not content:
             raise HTTPException(
-                status_code=400,
-                detail=f"File {file.filename} is empty"
+                status_code=400, detail=f"File {file.filename} is empty"
             )
 
         file_path = USER_TEXTS_PATH / Path(file.filename).name
@@ -62,19 +56,12 @@ async def upload_documents(
 
         uploaded_files.append(file.filename)
 
-    return {
-        "uploaded": len(uploaded_files),
-        "files": uploaded_files
-    }
+    return {"uploaded": len(uploaded_files), "files": uploaded_files}
 
 
 @app.get("/documents")
 async def get_documents():
-    documents = [
-        file.name
-        for file in USER_TEXTS_PATH.iterdir()
-        if file.is_file()
-    ]
+    documents = [file.name for file in USER_TEXTS_PATH.iterdir() if file.is_file()]
 
     return {"documents": documents}
 
@@ -83,29 +70,19 @@ async def get_documents():
 async def search_documents(query: str, top_k: int = 3):
 
     if top_k <= 0:
-        raise HTTPException(
-            status_code=400,
-            detail="top_k must be positive"
-        )
+        raise HTTPException(status_code=400, detail="top_k must be positive")
 
     if not top_k:
-        raise HTTPException(
-            status_code=400,
-            detail="top_k must be positive"
-        )
+        raise HTTPException(status_code=400, detail="top_k must be positive")
 
     if not query:
-        raise HTTPException(
-            status_code=400,
-            detail="Search query cannot be empty"
-        )
+        raise HTTPException(status_code=400, detail="Search query cannot be empty")
 
     if not USER_TEXTS_PATH.exists() or not any(
-            file.is_file() for file in USER_TEXTS_PATH.iterdir()
+        file.is_file() for file in USER_TEXTS_PATH.iterdir()
     ):
         raise HTTPException(
-            status_code=400,
-            detail="Documents are not loaded into the system"
+            status_code=400, detail="Documents are not loaded into the system"
         )
 
     text_loader = TextLoader(USER_TEXTS_PATH)
@@ -115,19 +92,11 @@ async def search_documents(query: str, top_k: int = 3):
     text_processor.split_texts_into_chunks(texts)
     text_processor.encode_chunks()
 
-    search_engine = SearchEngine(model=model,
-                                 chunks=text_processor.get_chunks())
+    search_engine = SearchEngine(model=model, chunks=text_processor.get_chunks())
     search_engine.build_matrix()
     results = search_engine.search(query, top_k=top_k)
 
     if not results:
-        raise HTTPException(
-            status_code=404,
-            detail="No relevant documents found"
-        )
+        raise HTTPException(status_code=404, detail="No relevant documents found")
 
-    return {
-        "query": query,
-        "top_k": top_k,
-        "results": results
-    }
+    return {"query": query, "top_k": top_k, "results": results}

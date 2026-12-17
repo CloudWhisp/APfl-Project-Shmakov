@@ -7,6 +7,7 @@ from constants.constants import USER_TEXTS_PATH
 
 class TextLoader:
     """Class for retrieving texts that were loaded by the user"""
+
     def __init__(self, path_to_docs: Path = USER_TEXTS_PATH):
         self.__user_data = path_to_docs
 
@@ -38,18 +39,14 @@ class TextLoader:
                 text_parsed = "\n".join(pages_text)
 
                 if not text_parsed.strip():
-                    raise ValueError(
-                        "The PDF file is empty or unreadable"
-                    )
+                    raise ValueError("The PDF file is empty or unreadable")
 
             elif doc.suffix.lower() == ".txt":
                 with open(doc, "r", encoding="utf-8") as file:
                     text_parsed = file.read()
 
             else:
-                raise ValueError(
-                    "Documents must be in either PDF or TXT format"
-                )
+                raise ValueError("Documents must be in either PDF or TXT format")
 
             texts.append((doc.stem, text_parsed))
 

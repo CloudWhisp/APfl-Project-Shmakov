@@ -7,6 +7,7 @@ from backend_code.chunk import Chunk
 
 class TextProcessor:
     """Class for processing given texts"""
+
     def __init__(
         self,
         model: SentenceTransformer,
@@ -27,7 +28,7 @@ class TextProcessor:
         """
         return [
             sentence.strip()
-            for sentence in re.split(r'(?<=[.!?])\s+', text)
+            for sentence in re.split(r"(?<=[.!?])\s+", text)
             if sentence.strip()
         ]
 
@@ -38,12 +39,7 @@ class TextProcessor:
         :return:
         Length of the text
         """
-        return len(
-            self.__tokenizer.encode(
-                text,
-                add_special_tokens=False
-            )
-        )
+        return len(self.__tokenizer.encode(text, add_special_tokens=False))
 
     def _split_text_into_chunks(self, text: str, text_name: str) -> list[Chunk]:
         """
@@ -60,17 +56,17 @@ class TextProcessor:
 
         sentences = self.split_sentences(text)
         for sentence in sentences:
-
             sentence_size = self.count_tokens(sentence)
 
-            if current_sentences and ((current_size + sentence_size) >
-                                      self.chunk_size):
-                chunks.append(Chunk(
-                    id=chunk_id,
-                    text=" ".join(current_sentences),
-                    text_name=text_name,
-                    embedding=None
-                    ))
+            if current_sentences and ((current_size + sentence_size) > self.chunk_size):
+                chunks.append(
+                    Chunk(
+                        id=chunk_id,
+                        text=" ".join(current_sentences),
+                        text_name=text_name,
+                        embedding=None,
+                    )
+                )
                 chunk_id += 1
                 current_sentences = [sentence]
                 current_size = sentence_size
@@ -80,12 +76,14 @@ class TextProcessor:
             current_size += sentence_size
 
         if current_sentences:
-            chunks.append(Chunk(
-                id=chunk_id,
-                text=" ".join(current_sentences),
-                text_name=text_name,
-                embedding=None
-            ))
+            chunks.append(
+                Chunk(
+                    id=chunk_id,
+                    text=" ".join(current_sentences),
+                    text_name=text_name,
+                    embedding=None,
+                )
+            )
 
         return chunks
 
@@ -114,16 +112,10 @@ class TextProcessor:
         if not self._chunks:
             return
 
-        texts = [
-            f"passage: {chunk.text}"
-            for chunk in self._chunks
-        ]
+        texts = [f"passage: {chunk.text}" for chunk in self._chunks]
 
         embeddings = self.__model.encode(
-            texts,
-            batch_size=32,
-            normalize_embeddings=True,
-            convert_to_numpy=True
+            texts, batch_size=32, normalize_embeddings=True, convert_to_numpy=True
         )
 
         for chunk, embedding in zip(self._chunks, embeddings):

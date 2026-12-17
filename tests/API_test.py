@@ -1,4 +1,5 @@
 """Tests for correctness of the API work"""
+
 import importlib
 import sys
 from unittest.mock import patch
@@ -11,14 +12,10 @@ class FakeModel:
     """A lightweight replacement for SentenceTransformer"""
 
 
-
 @pytest.fixture
 def api_module():
     """Import the API module without loading a real ML model"""
-    with patch(
-        "sentence_transformers.SentenceTransformer",
-        return_value=FakeModel()
-    ):
+    with patch("sentence_transformers.SentenceTransformer", return_value=FakeModel()):
         sys.modules.pop("API.main", None)
         module = importlib.import_module("API.main")
 
@@ -50,24 +47,16 @@ def test_root(client):
 def test_upload_pdf(client):
     response = client.post(
         "/upload",
-        files=[
-            ("files", ("document.pdf", b"PDF content", "application/pdf"))
-        ]
+        files=[("files", ("document.pdf", b"PDF content", "application/pdf"))],
     )
 
     assert response.status_code == 200
-    assert response.json() == {
-        "uploaded": 1,
-        "files": ["document.pdf"]
-    }
+    assert response.json() == {"uploaded": 1, "files": ["document.pdf"]}
 
 
 def test_upload_txt(client):
     response = client.post(
-        "/upload",
-        files=[
-            ("files", ("document.txt", b"Text content", "text/plain"))
-        ]
+        "/upload", files=[("files", ("document.txt", b"Text content", "text/plain"))]
     )
 
     assert response.status_code == 200
@@ -79,8 +68,8 @@ def test_upload_multiple_files(client):
         "/upload",
         files=[
             ("files", ("first.txt", b"First document", "text/plain")),
-            ("files", ("second.pdf", b"Second document", "application/pdf"))
-        ]
+            ("files", ("second.pdf", b"Second document", "application/pdf")),
+        ],
     )
 
     assert response.status_code == 200
@@ -90,9 +79,7 @@ def test_upload_multiple_files(client):
 def test_upload_unsupported_extension(client):
     response = client.post(
         "/upload",
-        files=[
-            ("files", ("document.docx", b"Content", "application/octet-stream"))
-        ]
+        files=[("files", ("document.docx", b"Content", "application/octet-stream"))],
     )
 
     assert response.status_code == 400
@@ -101,10 +88,7 @@ def test_upload_unsupported_extension(client):
 
 def test_upload_empty_file(client):
     response = client.post(
-        "/upload",
-        files=[
-            ("files", ("empty.txt", b"", "text/plain"))
-        ]
+        "/upload", files=[("files", ("empty.txt", b"", "text/plain"))]
     )
 
     assert response.status_code == 400
@@ -116,25 +100,21 @@ def test_get_documents(client):
         "/upload",
         files=[
             ("files", ("first.txt", b"First", "text/plain")),
-            ("files", ("second.pdf", b"Second", "application/pdf"))
-        ]
+            ("files", ("second.pdf", b"Second", "application/pdf")),
+        ],
     )
 
     response = client.get("/documents")
 
     assert response.status_code == 200
-    assert set(response.json()["documents"]) == {
-        "first.txt",
-        "second.pdf"
-    }
+    assert set(response.json()["documents"]) == {"first.txt", "second.pdf"}
 
 
 def test_search_success(client, api_module, monkeypatch):
     """Check that the search endpoint returns results"""
 
     (api_module.USER_TEXTS_PATH / "document.txt").write_text(
-        "Some document text.",
-        encoding="utf-8"
+        "Some document text.", encoding="utf-8"
     )
 
     class FakeTextLoader:
@@ -174,17 +154,14 @@ def test_search_success(client, api_module, monkeypatch):
             _ = top_k
             return [
                 ("Империализм как высшая стадия капитализма", 0.15),
-                ("Апельсинчики", 0.32)
+                ("Апельсинчики", 0.32),
             ]
 
     monkeypatch.setattr(api_module, "TextLoader", FakeTextLoader)
     monkeypatch.setattr(api_module, "TextProcessor", FakeTextProcessor)
     monkeypatch.setattr(api_module, "SearchEngine", FakeSearchEngine)
 
-    response = client.post(
-        "/search",
-        params={"query": "Что-нибудь", "top_k": 2}
-    )
+    response = client.post("/search", params={"query": "Что-нибудь", "top_k": 2})
 
     assert response.status_code == 200
 
@@ -197,19 +174,13 @@ def test_search_success(client, api_module, monkeypatch):
 
 
 def test_search_empty_query(client):
-    response = client.post(
-        "/search",
-        params={"query": "", "top_k": 2}
-    )
+    response = client.post("/search", params={"query": "", "top_k": 2})
 
     assert response.status_code == 400
     assert response.json()["detail"] == "Search query cannot be empty"
 
 
 def test_search_missing_query(client):
-    response = client.post(
-        "/search",
-        params={"top_k": 2}
-    )
+    response = client.post("/search", params={"top_k": 2})
 
     assert response.status_code == 422

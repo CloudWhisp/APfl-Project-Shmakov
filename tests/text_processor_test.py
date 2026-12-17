@@ -1,6 +1,7 @@
 """
 Tests for text processing
 """
+
 import pytest
 from sentence_transformers import SentenceTransformer
 
@@ -16,10 +17,7 @@ def model():
 
 @pytest.fixture
 def text_processor(model):
-    return TextProcessor(
-        model=model,
-        chunk_size=250
-    )
+    return TextProcessor(model=model, chunk_size=250)
 
 
 def test_split_sentences():
@@ -28,11 +26,7 @@ def test_split_sentences():
 
     result = TextProcessor.split_sentences(text)
 
-    assert result == [
-        "Что.",
-        "Где?",
-        "Когда!"
-    ]
+    assert result == ["Что.", "Где?", "Когда!"]
 
 
 def test_split_sentences_empty_text():
@@ -57,10 +51,7 @@ def test_count_tokens(text_processor):
     result = text_processor.count_tokens(text)
 
     expected = len(
-        text_processor._TextProcessor__tokenizer.encode(
-            text,
-            add_special_tokens=False
-        )
+        text_processor._TextProcessor__tokenizer.encode(text, add_special_tokens=False)
     )
 
     assert result == expected
@@ -70,16 +61,9 @@ def test_split_text_into_chunks(text_processor):
     """Chunk splitting test"""
     text_processor.chunk_size = 10
 
-    text = (
-        "Мне лень. "
-        "Придумывать. "
-        "Предложения."
-    )
+    text = "Мне лень. Придумывать. Предложения."
 
-    chunks = text_processor._split_text_into_chunks(
-        text=text,
-        text_name="document"
-    )
+    chunks = text_processor._split_text_into_chunks(text=text, text_name="document")
 
     assert len(chunks) > 0
     assert all(chunk.text for chunk in chunks)
@@ -88,9 +72,7 @@ def test_split_text_into_chunks(text_processor):
 
 def test_encode_chunks(text_processor):
     """Embedding tests"""
-    text_processor.split_texts_into_chunks([
-        ("document", "Это пройдёт. И это тоже.")
-    ])
+    text_processor.split_texts_into_chunks([("document", "Это пройдёт. И это тоже.")])
 
     text_processor.encode_chunks()
 

@@ -1,4 +1,5 @@
 """Search Engine tests"""
+
 import numpy as np
 import pytest
 from sentence_transformers import SentenceTransformer
@@ -19,7 +20,7 @@ def chunks(model):
     texts = [
         "Мой бедный разум дошел не сразу до странной мысли: я - человек.",
         "Как-то раз в Карибском море захватили мы фрегат, он достался нам без боя; ликовал в ту ночь пират.",
-        "Грохочет гром, сверкает молния в ночи, а на холме стоит безумец и кричит."
+        "Грохочет гром, сверкает молния в ночи, а на холме стоит безумец и кричит.",
     ]
     return [
         Chunk(
@@ -30,9 +31,8 @@ def chunks(model):
                 texts[0],
                 batch_size=32,
                 normalize_embeddings=True,
-                convert_to_numpy=True
-            )
-
+                convert_to_numpy=True,
+            ),
         ),
         Chunk(
             id=1,
@@ -42,8 +42,8 @@ def chunks(model):
                 texts[1],
                 batch_size=32,
                 normalize_embeddings=True,
-                convert_to_numpy=True
-            )
+                convert_to_numpy=True,
+            ),
         ),
         Chunk(
             id=2,
@@ -53,9 +53,9 @@ def chunks(model):
                 texts[2],
                 batch_size=32,
                 normalize_embeddings=True,
-                convert_to_numpy=True
-            )
-        )
+                convert_to_numpy=True,
+            ),
+        ),
     ]
 
 
@@ -71,14 +71,9 @@ def test_build_matrix(search_engine, chunks):
     """Check embeddings matrix construction"""
     assert search_engine.embeddings_matrix.shape == (3, 384)
 
-    expected_matrix = np.stack([
-        chunk.embedding for chunk in chunks
-    ])
+    expected_matrix = np.stack([chunk.embedding for chunk in chunks])
 
-    np.testing.assert_array_equal(
-        search_engine.embeddings_matrix,
-        expected_matrix
-    )
+    np.testing.assert_array_equal(search_engine.embeddings_matrix, expected_matrix)
 
 
 def test_search_returns_correct_number_of_results(search_engine):
