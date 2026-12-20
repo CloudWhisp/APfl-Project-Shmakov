@@ -1,8 +1,11 @@
+import logging
 import re
 
 from sentence_transformers import SentenceTransformer
 
 from backend_code.chunk import Chunk
+
+logger = logging.getLogger(__name__)
 
 
 class TextProcessor:
@@ -95,6 +98,7 @@ class TextProcessor:
         """
         for text_name, text in texts:
             chunks = self._split_text_into_chunks(text=text, text_name=text_name)
+            logger.info(f"Split {text_name} into chunks")
             self._chunks.extend(chunks)
 
     def get_chunks(self) -> list[Chunk]:

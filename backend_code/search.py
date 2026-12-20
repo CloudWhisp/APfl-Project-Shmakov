@@ -1,8 +1,11 @@
+import logging
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_distances
 
 from backend_code.chunk import Chunk
+
+logger = logging.getLogger(__name__)
 
 
 class SearchEngine:
@@ -35,8 +38,10 @@ class SearchEngine:
         list of top_k most relevant chunks and their cosine similarity distance
         """
         if top_k <= 0:
+            logger.exception("Search failed")
             raise ValueError("Top-k must have a positive value!")
         if top_k > len(self.__chunks):
+            logger.exception("Search failed")
             raise ValueError("The text is too small to have so many chunks")
 
         query_embedding = self.__model.encode(
