@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from backend_code.text_loader import TextLoader
+from proj.backend_code.text_loader import TextLoader
 
 
 class FakePage:
@@ -39,7 +39,7 @@ def test_load_multipage_pdf(tmp_path, monkeypatch):
     pdf_path = tmp_path / "sample.pdf"
     pdf_path.touch()
 
-    monkeypatch.setattr("backend_code.text_loader.PdfReader", FakePdfReader)
+    monkeypatch.setattr("proj.backend_code.text_loader.PdfReader", FakePdfReader)
 
     loader = TextLoader(tmp_path)
 
@@ -58,7 +58,7 @@ def test_load_empty_pdf(tmp_path, monkeypatch):
             self.pages = [FakePage(None)]
             self.__path = path
 
-    monkeypatch.setattr("backend_code.text_loader.PdfReader", EmptyPdfReader)
+    monkeypatch.setattr("proj.backend_code.text_loader.PdfReader", EmptyPdfReader)
 
     loader = TextLoader(tmp_path)
 

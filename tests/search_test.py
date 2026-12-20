@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 from sentence_transformers import SentenceTransformer
 
-from backend_code.chunk import Chunk
-from backend_code.search import SearchEngine
+from proj.backend_code.chunk import Chunk
+from proj.backend_code.search import SearchEngine
 
 
 @pytest.fixture(scope="session")

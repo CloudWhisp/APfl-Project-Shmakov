@@ -1,8 +1,10 @@
+import logging
 import re
 
 from sentence_transformers import SentenceTransformer
+from src.proj.backend_code.chunk import Chunk
 
-from backend_code.chunk import Chunk
+logger = logging.getLogger(__name__)
 
 
 class TextProcessor:
@@ -26,11 +28,7 @@ class TextProcessor:
         :return:
         Sentence split text
         """
-        return [
-            sentence.strip()
-            for sentence in re.split(r"(?<=[.!?])\s+", text)
-            if sentence.strip()
-        ]
+        return [sentence.strip() for sentence in re.split(r"(?<=[.!?])\s+", text) if sentence.strip()]
 
     def count_tokens(self, text: str) -> int:
         """
@@ -95,6 +93,7 @@ class TextProcessor:
         """
         for text_name, text in texts:
             chunks = self._split_text_into_chunks(text=text, text_name=text_name)
+            logger.info(f"Split {text_name} into chunks")
             self._chunks.extend(chunks)
 
     def get_chunks(self) -> list[Chunk]:

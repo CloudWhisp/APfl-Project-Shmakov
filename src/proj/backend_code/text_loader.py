@@ -1,8 +1,10 @@
+import logging
 from pathlib import Path
 
 from pypdf import PdfReader
+from src.proj.constants.constants import USER_TEXTS_PATH
 
-from constants.constants import USER_TEXTS_PATH
+logger = logging.getLogger(__name__)
 
 
 class TextLoader:
@@ -13,7 +15,7 @@ class TextLoader:
 
     def load(self) -> list[tuple[str, str]]:
         """
-        Retrieving the texts from the path where they were previously saved via API
+        Retrieving the texts from the path where they were previously saved via api
         :return:
         List consisting of (document name, document text)
         """
@@ -22,6 +24,7 @@ class TextLoader:
         docs = sorted(self.__user_data.iterdir())
 
         if not docs:
+            logger.exception("Document load failed")
             raise ValueError("Documents are not loaded into the system")
 
         for doc in docs:
@@ -39,6 +42,7 @@ class TextLoader:
                 text_parsed = "\n".join(pages_text)
 
                 if not text_parsed.strip():
+                    logger.exception("Document load failed")
                     raise ValueError("The PDF file is empty or unreadable")
 
             elif doc.suffix.lower() == ".txt":
@@ -46,6 +50,7 @@ class TextLoader:
                     text_parsed = file.read()
 
             else:
+                logger.exception("Document load failed")
                 raise ValueError("Documents must be in either PDF or TXT format")
 
             texts.append((doc.stem, text_parsed))

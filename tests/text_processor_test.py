@@ -5,8 +5,8 @@ Tests for text processing
 import pytest
 from sentence_transformers import SentenceTransformer
 
-from backend_code.chunk import Chunk
-from backend_code.text_processor import TextProcessor
+from proj.backend_code.chunk import Chunk
+from proj.backend_code.text_processor import TextProcessor
 
 
 @pytest.fixture(scope="session")
@@ -50,9 +50,7 @@ def test_count_tokens(text_processor):
 
     result = text_processor.count_tokens(text)
 
-    expected = len(
-        text_processor._TextProcessor__tokenizer.encode(text, add_special_tokens=False)
-    )
+    expected = len(text_processor._TextProcessor__tokenizer.encode(text, add_special_tokens=False))
 
     assert result == expected
 
