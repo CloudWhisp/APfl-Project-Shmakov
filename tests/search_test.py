@@ -3,9 +3,8 @@
 import numpy as np
 import pytest
 from sentence_transformers import SentenceTransformer
-
-from backend_code.chunk import Chunk
-from backend_code.search import SearchEngine
+from src.proj.backend_code.chunk import Chunk
+from src.proj.backend_code.search import SearchEngine
 
 
 @pytest.fixture(scope="session")
@@ -19,7 +18,8 @@ def chunks(model):
     """Create chunks with predefined embeddings"""
     texts = [
         "Мой бедный разум дошел не сразу до странной мысли: я - человек.",
-        "Как-то раз в Карибском море захватили мы фрегат, он достался нам без боя; ликовал в ту ночь пират.",
+        """Как-то раз в Карибском море захватили мы фрегат, он достался нам без боя; 
+        ликовал в ту ночь пират.""",
         "Грохочет гром, сверкает молния в ночи, а на холме стоит безумец и кричит.",
     ]
     return [
@@ -106,7 +106,8 @@ def test_search_returns_closest_chunk(search_engine):
     results = search_engine.search("пират", top_k=3)
 
     assert results[0][0] == (
-        "Как-то раз в Карибском море захватили мы фрегат, он достался нам без боя; ликовал в ту ночь пират."
+        """Как-то раз в Карибском море захватили мы фрегат, 
+        он достался нам без боя; ликовал в ту ночь пират."""
     )
 
 

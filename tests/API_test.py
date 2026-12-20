@@ -1,4 +1,4 @@
-"""Tests for correctness of the API work"""
+"""Tests for correctness of the api work"""
 
 import importlib
 import sys
@@ -14,10 +14,10 @@ class FakeModel:
 
 @pytest.fixture
 def api_module():
-    """Import the API module without loading a real ML model"""
+    """Import the api module without loading a real ML model"""
     with patch("sentence_transformers.SentenceTransformer", return_value=FakeModel()):
-        sys.modules.pop("API.main", None)
-        module = importlib.import_module("API.main")
+        sys.modules.pop("api.main", None)
+        module = importlib.import_module("api.main")
 
     return module
 
@@ -41,7 +41,7 @@ def test_root(client):
     response = client.get("/")
 
     assert response.status_code == 200
-    assert response.json() == {"message": "API is running"}
+    assert response.json() == {"message": "api is running"}
 
 
 def test_upload_pdf(client):

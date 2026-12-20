@@ -4,9 +4,8 @@ Tests for text processing
 
 import pytest
 from sentence_transformers import SentenceTransformer
-
-from backend_code.chunk import Chunk
-from backend_code.text_processor import TextProcessor
+from src.proj.backend_code.chunk import Chunk
+from src.proj.backend_code.text_processor import TextProcessor
 
 
 @pytest.fixture(scope="session")

@@ -2,8 +2,7 @@ import logging
 import re
 
 from sentence_transformers import SentenceTransformer
-
-from backend_code.chunk import Chunk
+from src.proj.backend_code.chunk import Chunk
 
 logger = logging.getLogger(__name__)
 

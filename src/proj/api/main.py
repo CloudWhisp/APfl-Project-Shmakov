@@ -1,14 +1,13 @@
+import logging
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from sentence_transformers import SentenceTransformer
-
-from backend_code.search import SearchEngine
-from backend_code.text_loader import TextLoader
-from backend_code.text_processor import TextProcessor
-from constants.constants import USER_TEXTS_PATH
-from constants.logging_config import setup_logging
-import logging
+from src.proj.backend_code.search import SearchEngine
+from src.proj.backend_code.text_loader import TextLoader
+from src.proj.backend_code.text_processor import TextProcessor
+from src.proj.constants.constants import USER_TEXTS_PATH
+from src.proj.constants.logging_config import setup_logging
 
 setup_logging()
 logger = logging.getLogger(__name__)
@@ -24,7 +23,7 @@ model = SentenceTransformer("intfloat/multilingual-e5-small")
 
 @app.get("/")
 async def root():
-    return {"message": "API is running"}
+    return {"message": "api is running"}
 
 
 @app.get("/ping")

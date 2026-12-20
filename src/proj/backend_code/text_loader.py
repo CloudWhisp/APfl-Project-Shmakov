@@ -2,8 +2,7 @@ import logging
 from pathlib import Path
 
 from pypdf import PdfReader
-
-from constants.constants import USER_TEXTS_PATH
+from src.proj.constants.constants import USER_TEXTS_PATH
 
 logger = logging.getLogger(__name__)
 
@@ -16,7 +15,7 @@ class TextLoader:
 
     def load(self) -> list[tuple[str, str]]:
         """
-        Retrieving the texts from the path where they were previously saved via API
+        Retrieving the texts from the path where they were previously saved via api
         :return:
         List consisting of (document name, document text)
         """

@@ -5,8 +5,7 @@ Tests for text retrieving
 from pathlib import Path
 
 import pytest
-
-from backend_code.text_loader import TextLoader
+from src.proj.backend_code.text_loader import TextLoader
 
 
 class FakePage:

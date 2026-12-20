@@ -1,9 +1,9 @@
 import logging
+
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_distances
-
-from backend_code.chunk import Chunk
+from src.proj.backend_code.chunk import Chunk
 
 logger = logging.getLogger(__name__)
 
