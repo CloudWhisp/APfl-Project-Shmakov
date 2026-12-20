@@ -21,6 +21,7 @@ USER_TEXTS_PATH.mkdir(parents=True, exist_ok=True)
 model = SentenceTransformer("intfloat/multilingual-e5-small")
 
 
+# heeelp
 @app.get("/")
 async def root():
     return {"message": "api is running"}
