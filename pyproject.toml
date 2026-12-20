@@ -6,16 +6,17 @@ build-backend = "setuptools.build_meta"
 name = "proj"
 version = "0.1.0"
 description = "BERT-based semantic search over documents"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["proj*"]
 
 [tool.ruff]
-line-length = 88
+line-length = 110
 target-version = "py312"
 src = ["src"]
 exclude = [
@@ -38,6 +39,7 @@ line-ending = "auto"
 skip-magic-trailing-comma = false
 
 [tool.pytest.ini_options]
+pythonpath = ["src"]
 testpaths = ["tests"]
 python_files = ["test_*.py", "*_test.py"]
 addopts = "-v"

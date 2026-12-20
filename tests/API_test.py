@@ -16,8 +16,8 @@ class FakeModel:
 def api_module():
     """Import the api module without loading a real ML model"""
     with patch("sentence_transformers.SentenceTransformer", return_value=FakeModel()):
-        sys.modules.pop("api.main", None)
-        module = importlib.import_module("api.main")
+        sys.modules.pop("proj.api.main", None)
+        module = importlib.import_module("proj.api.main")
 
     return module
 
@@ -55,9 +55,7 @@ def test_upload_pdf(client):
 
 
 def test_upload_txt(client):
-    response = client.post(
-        "/upload", files=[("files", ("document.txt", b"Text content", "text/plain"))]
-    )
+    response = client.post("/upload", files=[("files", ("document.txt", b"Text content", "text/plain"))])
 
     assert response.status_code == 200
     assert response.json()["uploaded"] == 1
@@ -87,9 +85,7 @@ def test_upload_unsupported_extension(client):
 
 
 def test_upload_empty_file(client):
-    response = client.post(
-        "/upload", files=[("files", ("empty.txt", b"", "text/plain"))]
-    )
+    response = client.post("/upload", files=[("files", ("empty.txt", b"", "text/plain"))])
 
     assert response.status_code == 400
     assert "is empty" in response.json()["detail"]
@@ -113,9 +109,7 @@ def test_get_documents(client):
 def test_search_success(client, api_module, monkeypatch):
     """Check that the search endpoint returns results"""
 
-    (api_module.USER_TEXTS_PATH / "document.txt").write_text(
-        "Some document text.", encoding="utf-8"
-    )
+    (api_module.USER_TEXTS_PATH / "document.txt").write_text("Some document text.", encoding="utf-8")
 
     class FakeTextLoader:
         def __init__(self, path):

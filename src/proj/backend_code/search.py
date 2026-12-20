@@ -48,13 +48,8 @@ class SearchEngine:
             query, batch_size=32, normalize_embeddings=True, convert_to_numpy=True
         )
 
-        distances = cosine_distances(
-            query_embedding.reshape(1, -1), self.embeddings_matrix
-        )[0]
+        distances = cosine_distances(query_embedding.reshape(1, -1), self.embeddings_matrix)[0]
 
         best_indices = np.argsort(distances)[:top_k]
 
-        return [
-            (self.__chunks[int(self._chunk_ids[i])].text, float(distances[i]))
-            for i in best_indices
-        ]
+        return [(self.__chunks[int(self._chunk_ids[i])].text, float(distances[i])) for i in best_indices]

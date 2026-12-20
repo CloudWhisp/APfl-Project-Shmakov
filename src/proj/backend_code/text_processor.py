@@ -28,11 +28,7 @@ class TextProcessor:
         :return:
         Sentence split text
         """
-        return [
-            sentence.strip()
-            for sentence in re.split(r"(?<=[.!?])\s+", text)
-            if sentence.strip()
-        ]
+        return [sentence.strip() for sentence in re.split(r"(?<=[.!?])\s+", text) if sentence.strip()]
 
     def count_tokens(self, text: str) -> int:
         """

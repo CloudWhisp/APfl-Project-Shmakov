@@ -47,17 +47,13 @@ async def upload_documents(
 
         if extension not in ALLOWED_EXTENSIONS:
             logger.exception("Upload failed")
-            raise HTTPException(
-                status_code=400, detail=f"Unsupported file format: {extension}"
-            )
+            raise HTTPException(status_code=400, detail=f"Unsupported file format: {extension}")
 
         content = await file.read()
 
         if not content:
             logger.exception("Upload failed")
-            raise HTTPException(
-                status_code=400, detail=f"File {file.filename} is empty"
-            )
+            raise HTTPException(status_code=400, detail=f"File {file.filename} is empty")
 
         file_path = USER_TEXTS_PATH / Path(file.filename).name
         file_path.write_bytes(content)
@@ -89,13 +85,9 @@ async def search_documents(query: str, top_k: int = 3):
         logger.exception("Document search failed")
         raise HTTPException(status_code=400, detail="Search query cannot be empty")
 
-    if not USER_TEXTS_PATH.exists() or not any(
-        file.is_file() for file in USER_TEXTS_PATH.iterdir()
-    ):
+    if not USER_TEXTS_PATH.exists() or not any(file.is_file() for file in USER_TEXTS_PATH.iterdir()):
         logger.exception("Document search failed")
-        raise HTTPException(
-            status_code=400, detail="Documents are not loaded into the system"
-        )
+        raise HTTPException(status_code=400, detail="Documents are not loaded into the system")
 
     logger.info("Loading documents into program")
     text_loader = TextLoader(USER_TEXTS_PATH)
